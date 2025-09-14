@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Luiz DeCastro - Estatística Sem Mistério</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #495057;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .content-area {
+            padding: 30px;
+            background: white;
+        }
+
+        .calculator-section {
+            display: none;
+        }
+
+        .calculator-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #fd746c 0%, #ff9068 100%);
+        }
+
+        .results-panel {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .results-panel h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .steps-panel {
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            color: #333;
+        }
+
+        .steps-panel h3 {
+            margin-bottom: 20px;
+            color: #495057;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .step h4 {
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+            color: #333;
+        }
+
+        th {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white !important;
+            font-weight: 600;
+        }
+
+        td {
+            background: white;
+            color: #333 !important;
+        }
+
+        tr:hover td {
+            background: #f8f9fa !important;
+            color: #333 !important;
+        }
+
+        /* Linha de totais com estilo especial */
+        tr[style*="background: #f8f9fa"] td {
+            background: #f8f9fa !important;
+            color: #333 !important;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .frequency-table {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .help-text {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .help-text p {
+            margin-bottom: 10px;
+            color: #1565c0;
+        }
+
+        .example {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 DeCastro - Estatística Sem Mistério</h1>
+            <p>Software Completo de Análise Estatística</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <button class="nav-item active" onclick="showSection('descriptive')">📈 Estatística Descritiva</button>
+                <button class="nav-item" onclick="showSection('frequency-simple')">📋 Frequência Simples</button>
+                <button class="nav-item" onclick="showSection('frequency-interval')">📊 Frequência Intervalar</button>
+                <button class="nav-item" onclick="showSection('measures')">🎯 Medidas de Posição</button>
+                <button class="nav-item" onclick="showSection('dispersion')">📏 Medidas de Dispersão</button>
+                <button class="nav-item" onclick="showSection('correlation')">🔗 Correlação</button>
+                <button class="nav-item" onclick="showSection('probability')">🎲 Probabilidade</button>
+            </div>
+            
+            <div class="content-area">
+                <!-- Estatística Descritiva -->
+                <div id="descriptive" class="calculator-section active">
+                    <h2>📈 Estatística Descritiva Completa</h2>
+                    <div class="help-text">
+                        <p><strong>Como usar:</strong> Digite os valores separados por vírgula ou espaço.</p>
+                        <p class="example">Exemplo: 10, 15, 20, 25, 30 ou 10 15 20 25 30</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="data-input">Conjunto de Dados:</label>
+                        <textarea id="data-input" rows="4" placeholder="Digite os valores separados por vírgula ou espaço..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="calculateDescriptive()">🔢 Calcular Estatísticas</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Frequência Simples -->
+                <div id="frequency-simple" class="calculator-section">
+                    <h2>📋 Tabela de Frequência Simples</h2>
+                    <div class="help-text">
+                        <p><strong>Para dados qualitativos ou quantitativos discretos.</strong></p>
+                        <p class="example">Exemplo: A, B, A, C, B, A ou 1, 2, 1, 3, 2, 1</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="simple-data">Dados:</label>
+                        <textarea id="simple-data" rows="4" placeholder="Digite os valores separados por vírgula..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="calculateSimpleFrequency()">📊 Gerar Tabela</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Frequência Intervalar -->
+                <div id="frequency-interval" class="calculator-section">
+                    <h2>📊 Tabela de Frequência por Intervalos</h2>
+                    <div class="help-text">
+                        <p><strong>Para dados quantitativos contínuos.</strong></p>
+                        <p class="example">Exemplo: 45.5, 67.2, 78.9, 56.3, 89.1, 34.7</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="interval-data">Dados:</label>
+                        <textarea id="interval-data" rows="4" placeholder="Digite os valores numéricos..."></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="num-intervals">Número de Intervalos:</label>
+                        <input type="number" id="num-intervals" value="5" min="3" max="15">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateIntervalFrequency()">📈 Gerar Tabela</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Medidas de Posição -->
+                <div id="measures" class="calculator-section">
+                    <h2>🎯 Medidas de Posição</h2>
+                    <div class="help-text">
+                        <p><strong>Calcula quartis, decis, percentis e outras medidas de posição.</strong></p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="position-data">Dados:</label>
+                        <textarea id="position-data" rows="4" placeholder="Digite os valores..."></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="percentile">Percentil desejado (1-99):</label>
+                        <input type="number" id="percentile" value="50" min="1" max="99">
+                    </div>
+                    
+                    <button class="btn" onclick="calculatePositionMeasures()">🎯 Calcular</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Medidas de Dispersão -->
+                <div id="dispersion" class="calculator-section">
+                    <h2>📏 Medidas de Dispersão</h2>
+                    <div class="help-text">
+                        <p><strong>Calcula variância, desvio padrão, coeficiente de variação e outras medidas.</strong></p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="dispersion-data">Dados:</label>
+                        <textarea id="dispersion-data" rows="4" placeholder="Digite os valores..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="calculateDispersion()">📏 Calcular</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Correlação -->
+                <div id="correlation" class="calculator-section">
+                    <h2>🔗 Análise de Correlação</h2>
+                    <div class="help-text">
+                        <p><strong>Digite os pares de valores (X,Y) separados por ponto e vírgula.</strong></p>
+                        <p class="example">Exemplo: 1,2; 2,4; 3,6; 4,8; 5,10</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="correlation-data">Pares de Dados (X,Y):</label>
+                        <textarea id="correlation-data" rows="4" placeholder="Digite os pares no formato: x1,y1; x2,y2; x3,y3..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="calculateCorrelation()">🔗 Calcular</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Probabilidade -->
+                <div id="probability" class="calculator-section">
+                    <h2>🎲 Cálculos de Probabilidade</h2>
+                    <div class="help-text">
+                        <p><strong>Calculadora de probabilidades básicas.</strong></p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="favorable-outcomes">Casos Favoráveis:</label>
+                        <input type="number" id="favorable-outcomes" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="total-outcomes">Casos Possíveis:</label>
+                        <input type="number" id="total-outcomes" min="1">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateProbability()">🎲 Calcular</button>
+                    <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar</button>
+                </div>
+
+                <!-- Área de Resultados -->
+                <div id="results-area"></div>
+                <div id="steps-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.calculator-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+
+            // Clear previous results
+            clearResults();
+        }
+
+        function parseData(dataString) {
+            return dataString.split(/[,\s]+/)
+                .map(s => s.trim())
+                .filter(s => s !== '')
+                .map(s => parseFloat(s))
+                .filter(n => !isNaN(n));
+        }
+
+        function displayResults(content) {
+            const resultsArea = document.getElementById('results-area');
+            resultsArea.innerHTML = `<div class="results-panel">${content}</div>`;
+        }
+
+        function displaySteps(content) {
+            const stepsArea = document.getElementById('steps-area');
+            stepsArea.innerHTML = `<div class="steps-panel">${content}</div>`;
+        }
+
+        function clearResults() {
+            document.getElementById('results-area').innerHTML = '';
+            document.getElementById('steps-area').innerHTML = '';
+        }
+
+        function calculateDescriptive() {
+            const dataInput = document.getElementById('data-input').value;
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os dados!');
+                return;
+            }
+
+            const data = parseData(dataInput);
+            if (data.length === 0) {
+                alert('Dados inválidos! Digite números separados por vírgula ou espaço.');
+                return;
+            }
+
+            const sortedData = [...data].sort((a, b) => a - b);
+            const n = data.length;
+            
+            // Medidas de tendência central
+            const mean = data.reduce((sum, val) => sum + val, 0) / n;
+            const median = n % 2 === 0 ? 
+                (sortedData[n/2 - 1] + sortedData[n/2]) / 2 : 
+                sortedData[Math.floor(n/2)];
+            
+            // Moda
+            const frequency = {};
+            data.forEach(val => frequency[val] = (frequency[val] || 0) + 1);
+            const maxFreq = Math.max(...Object.values(frequency));
+            const mode = Object.keys(frequency).filter(key => frequency[key] === maxFreq);
+            
+            // Medidas de dispersão
+            const variance = data.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / (n - 1);
+            const stdDev = Math.sqrt(variance);
+            const cv = (stdDev / mean) * 100;
+            
+            // Quartis
+            const q1 = sortedData[Math.floor((n + 1) * 0.25) - 1] || sortedData[0];
+            const q3 = sortedData[Math.floor((n + 1) * 0.75) - 1] || sortedData[n-1];
+            const iqr = q3 - q1;
+
+            displayResults(`
+                <h3>📊 Resultados da Análise Estatística</h3>
+                <div class="result-item">
+                    <strong>Dados ordenados:</strong>
+                    ${sortedData.join(', ')}
+                </div>
+                <div class="result-item">
+                    <strong>Tamanho da amostra (n):</strong>
+                    ${n}
+                </div>
+                <div class="result-item">
+                    <strong>Média Aritmética (x̄):</strong>
+                    ${mean.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Mediana (Md):</strong>
+                    ${median.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Moda (Mo):</strong>
+                    ${mode.length === data.length ? 'Amodal' : mode.join(', ')} 
+                    ${maxFreq > 1 ? `(freq: ${maxFreq})` : ''}
+                </div>
+                <div class="result-item">
+                    <strong>Variância (s²):</strong>
+                    ${variance.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Desvio Padrão (s):</strong>
+                    ${stdDev.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Coeficiente de Variação (CV):</strong>
+                    ${cv.toFixed(2)}%
+                </div>
+                <div class="result-item">
+                    <strong>Quartis:</strong>
+                    Q1 = ${q1.toFixed(4)}, Q2 = ${median.toFixed(4)}, Q3 = ${q3.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude Interquartílica (IQR):</strong>
+                    ${iqr.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude Total:</strong>
+                    ${(Math.max(...data) - Math.min(...data)).toFixed(4)}
+                </div>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Organização dos Dados</h4>
+                    <p>Dados originais: ${data.join(', ')}</p>
+                    <p>Dados ordenados: ${sortedData.join(', ')}</p>
+                    <p>Tamanho da amostra (n) = ${n}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Cálculo da Média Aritmética</h4>
+                    <p>x̄ = (∑xi) / n</p>
+                    <p>x̄ = (${data.join(' + ')}) / ${n}</p>
+                    <p>x̄ = ${data.reduce((sum, val) => sum + val, 0)} / ${n} = ${mean.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>3. Cálculo da Mediana</h4>
+                    <p>${n % 2 === 0 ? 
+                        `Como n é par, Md = (x${n/2} + x${n/2 + 1}) / 2 = (${sortedData[n/2 - 1]} + ${sortedData[n/2]}) / 2 = ${median.toFixed(4)}` :
+                        `Como n é ímpar, Md = x${Math.ceil(n/2)} = ${median.toFixed(4)}`
+                    }</p>
+                </div>
+                <div class="step">
+                    <h4>4. Cálculo da Variância</h4>
+                    <p>s² = ∑(xi - x̄)² / (n-1)</p>
+                    <p>s² = ${data.map(x => `(${x} - ${mean.toFixed(2)})²`).join(' + ')} / ${n-1}</p>
+                    <p>s² = ${variance.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>5. Cálculo do Desvio Padrão</h4>
+                    <p>s = √s² = √${variance.toFixed(4)} = ${stdDev.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>6. Coeficiente de Variação</h4>
+                    <p>CV = (s / x̄) × 100% = (${stdDev.toFixed(4)} / ${mean.toFixed(4)}) × 100% = ${cv.toFixed(2)}%</p>
+                </div>
+            `);
+        }
+
+        function calculateSimpleFrequency() {
+            const dataInput = document.getElementById('simple-data').value;
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os dados!');
+                return;
+            }
+
+            const data = dataInput.split(/[,\s]+/)
+                .map(s => s.trim())
+                .filter(s => s !== '');
+
+            const frequency = {};
+            data.forEach(val => frequency[val] = (frequency[val] || 0) + 1);
+
+            const n = data.length;
+            let cumulativeFreq = 0;
+            let tableRows = '';
+            
+            Object.keys(frequency).sort().forEach(value => {
+                const fi = frequency[value];
+                const fr = (fi / n * 100).toFixed(2);
+                cumulativeFreq += fi;
+                const fac = cumulativeFreq;
+                const frc = (cumulativeFreq / n * 100).toFixed(2);
+                
+                tableRows += `
+                    <tr>
+                        <td>${value}</td>
+                        <td>${fi}</td>
+                        <td>${fr}%</td>
+                        <td>${fac}</td>
+                        <td>${frc}%</td>
+                    </tr>
+                `;
+            });
+
+            displayResults(`
+                <h3>📋 Tabela de Frequência Simples</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Valor (xi)</th>
+                            <th>Freq. Absoluta (fi)</th>
+                            <th>Freq. Relativa (fr)</th>
+                            <th>Freq. Acum. Abs. (fac)</th>
+                            <th>Freq. Acum. Rel. (frc)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                        <tr style="font-weight: bold; background: #f8f9fa;">
+                            <td>Total</td>
+                            <td>${n}</td>
+                            <td>100.00%</td>
+                            <td>${n}</td>
+                            <td>100.00%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Contagem das Frequências</h4>
+                    <p>Dados: ${data.join(', ')}</p>
+                    <p>Total de observações (n) = ${n}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Cálculo das Frequências</h4>
+                    <p><strong>Frequência Absoluta (fi):</strong> Número de vezes que cada valor aparece</p>
+                    <p><strong>Frequência Relativa (fr):</strong> fr = (fi / n) × 100%</p>
+                    <p><strong>Frequência Acumulada:</strong> Soma das frequências até determinado valor</p>
+                </div>
+                <div class="step">
+                    <h4>3. Verificação</h4>
+                    <p>∑fi = ${n} ✓</p>
+                    <p>∑fr = 100% ✓</p>
+                </div>
+            `);
+        }
+
+        function calculateIntervalFrequency() {
+            const dataInput = document.getElementById('interval-data').value;
+            const numIntervals = parseInt(document.getElementById('num-intervals').value);
+            
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os dados!');
+                return;
+            }
+
+            if (numIntervals < 3 || numIntervals > 15) {
+                alert('O número de intervalos deve estar entre 3 e 15!');
+                return;
+            }
+
+            const data = parseData(dataInput);
+            if (data.length === 0) {
+                alert('Dados inválidos! Digite números separados por vírgula ou espaço.');
+                return;
+            }
+
+            if (data.length < numIntervals) {
+                alert('O número de dados deve ser maior que o número de intervalos!');
+                return;
+            }
+
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const range = max - min;
+            
+            // Se todos os valores são iguais
+            if (range === 0) {
+                alert('Todos os valores são iguais. Use a tabela de frequência simples.');
+                return;
+            }
+            
+            const intervalWidth = range / numIntervals;
+
+            const intervals = [];
+            const frequency = [];
+            
+            // Criar intervalos
+            for (let i = 0; i < numIntervals; i++) {
+                const lowerBound = min + i * intervalWidth;
+                const upperBound = min + (i + 1) * intervalWidth;
+                intervals.push({
+                    lower: lowerBound,
+                    upper: upperBound,
+                    midpoint: (lowerBound + upperBound) / 2
+                });
+                frequency.push(0);
+            }
+
+            // Contar frequências - incluir valor máximo no último intervalo
+            data.forEach(value => {
+                let placed = false;
+                for (let i = 0; i < intervals.length; i++) {
+                    if (i === intervals.length - 1) {
+                        // Último intervalo: inclui o limite superior
+                        if (value >= intervals[i].lower && value <= intervals[i].upper) {
+                            frequency[i]++;
+                            placed = true;
+                            break;
+                        }
+                    } else {
+                        // Outros intervalos: exclui o limite superior
+                        if (value >= intervals[i].lower && value < intervals[i].upper) {
+                            frequency[i]++;
+                            placed = true;
+                            break;
+                        }
+                    }
+                }
+                // Verificação de segurança
+                if (!placed) {
+                    console.warn(`Valor ${value} não foi classificado em nenhum intervalo`);
+                }
+            });
+
+            const n = data.length;
+            let cumulativeFreq = 0;
+            let tableRows = '';
+
+            intervals.forEach((interval, index) => {
+                const fi = frequency[index];
+                const fr = (fi / n * 100).toFixed(2);
+                cumulativeFreq += fi;
+                const fac = cumulativeFreq;
+                const frc = (cumulativeFreq / n * 100).toFixed(2);
+                
+                // Formatação do intervalo
+                const lowerStr = interval.lower.toFixed(2);
+                const upperStr = interval.upper.toFixed(2);
+                const intervalStr = index === intervals.length - 1 
+                    ? `[${lowerStr}; ${upperStr}]`  // Último intervalo fechado
+                    : `[${lowerStr}; ${upperStr})`;  // Outros intervalos meio-abertos
+                
+                tableRows += `
+                    <tr>
+                        <td>${intervalStr}</td>
+                        <td>${interval.midpoint.toFixed(2)}</td>
+                        <td>${fi}</td>
+                        <td>${fr}%</td>
+                        <td>${fac}</td>
+                        <td>${frc}%</td>
+                    </tr>
+                `;
+            });
+
+            displayResults(`
+                <h3>📊 Tabela de Frequência por Intervalos</h3>
+                <div class="result-item">
+                    <strong>Dados ordenados:</strong>
+                    ${[...data].sort((a, b) => a - b).join(', ')}
+                </div>
+                <div class="result-item">
+                    <strong>Valor mínimo:</strong> ${min.toFixed(2)}
+                </div>
+                <div class="result-item">
+                    <strong>Valor máximo:</strong> ${max.toFixed(2)}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude:</strong> ${range.toFixed(2)}
+                </div>
+                <div class="result-item">
+                    <strong>Largura do Intervalo (h):</strong> ${intervalWidth.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Total de observações (n):</strong> ${n}
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>Ponto Médio (xi)</th>
+                            <th>Freq. Absoluta (fi)</th>
+                            <th>Freq. Relativa (fr)</th>
+                            <th>Freq. Acum. Abs. (fac)</th>
+                            <th>Freq. Acum. Rel. (frc)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                        <tr style="font-weight: bold; background: #f8f9fa;">
+                            <td>Total</td>
+                            <td>-</td>
+                            <td>${n}</td>
+                            <td>100.00%</td>
+                            <td>${n}</td>
+                            <td>100.00%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Análise dos Dados</h4>
+                    <p>Dados originais: ${data.join(', ')}</p>
+                    <p>Dados ordenados: ${[...data].sort((a, b) => a - b).join(', ')}</p>
+                    <p>Total de observações (n) = ${n}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Determinação da Amplitude</h4>
+                    <p>Valor mínimo = ${min.toFixed(2)}</p>
+                    <p>Valor máximo = ${max.toFixed(2)}</p>
+                    <p>Amplitude (A) = Máximo - Mínimo = ${max.toFixed(2)} - ${min.toFixed(2)} = ${range.toFixed(2)}</p>
+                </div>
+                <div class="step">
+                    <h4>3. Cálculo da Largura do Intervalo</h4>
+                    <p>Número de intervalos (k) = ${numIntervals}</p>
+                    <p>Largura do intervalo (h) = Amplitude / k = ${range.toFixed(2)} / ${numIntervals} = ${intervalWidth.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>4. Construção dos Intervalos</h4>
+                    <p>Intervalos construídos a partir do valor mínimo:</p>
+                    ${intervals.map((interval, i) => 
+                        `<p>Intervalo ${i+1}: [${interval.lower.toFixed(2)}; ${interval.upper.toFixed(2)}${i === intervals.length-1 ? ']' : ')'}) - Frequência: ${frequency[i]}</p>`
+                    ).join('')}
+                </div>
+                <div class="step">
+                    <h4>5. Verificação</h4>
+                    <p>∑fi = ${frequency.reduce((sum, f) => sum + f, 0)} = ${n} ✓</p>
+                    <p>∑fr = 100.00% ✓</p>
+                </div>
+            `);
+        }
+
+        function calculatePositionMeasures() {
+            const dataInput = document.getElementById('position-data').value;
+            const percentileValue = parseInt(document.getElementById('percentile').value);
+            
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os dados!');
+                return;
+            }
+
+            const data = parseData(dataInput);
+            if (data.length === 0) {
+                alert('Dados inválidos!');
+                return;
+            }
+
+            const sortedData = [...data].sort((a, b) => a - b);
+            const n = data.length;
+
+            // Função para calcular percentis
+            function calculatePercentile(data, p) {
+                const index = (p / 100) * (data.length - 1);
+                if (Number.isInteger(index)) {
+                    return data[index];
+                } else {
+                    const lower = Math.floor(index);
+                    const upper = Math.ceil(index);
+                    const weight = index - lower;
+                    return data[lower] * (1 - weight) + data[upper] * weight;
+                }
+            }
+
+            // Quartis
+            const q1 = calculatePercentile(sortedData, 25);
+            const q2 = calculatePercentile(sortedData, 50);
+            const q3 = calculatePercentile(sortedData, 75);
+
+            // Decis
+            const decis = [];
+            for (let i = 1; i <= 9; i++) {
+                decis.push(calculatePercentile(sortedData, i * 10));
+            }
+
+            // Percentil solicitado
+            const customPercentile = calculatePercentile(sortedData, percentileValue);
+
+            displayResults(`
+                <h3>🎯 Medidas de Posição</h3>
+                <div class="result-item">
+                    <strong>Dados ordenados:</strong>
+                    ${sortedData.join(', ')}
+                </div>
+                <div class="result-item">
+                    <strong>Quartis:</strong>
+                    <br>Q1 (25%) = ${q1.toFixed(4)}
+                    <br>Q2 (50%) = ${q2.toFixed(4)}
+                    <br>Q3 (75%) = ${q3.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Decis:</strong>
+                    <br>${decis.map((d, i) => `D${i+1} (${(i+1)*10}%) = ${d.toFixed(4)}`).join('<br>')}
+                </div>
+                <div class="result-item">
+                    <strong>Percentil ${percentileValue}:</strong>
+                    P${percentileValue} = ${customPercentile.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude Interquartílica:</strong>
+                    IQR = Q3 - Q1 = ${(q3 - q1).toFixed(4)}
+                </div>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Ordenação dos Dados</h4>
+                    <p>Dados originais: ${data.join(', ')}</p>
+                    <p>Dados ordenados: ${sortedData.join(', ')}</p>
+                    <p>n = ${n}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Cálculo dos Quartis</h4>
+                    <p>Q1 (posição 25%): ${q1.toFixed(4)}</p>
+                    <p>Q2 (posição 50% - mediana): ${q2.toFixed(4)}</p>
+                    <p>Q3 (posição 75%): ${q3.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>3. Método de Interpolação</h4>
+                    <p>Para percentil P: posição = (P/100) × (n-1)</p>
+                    <p>Se a posição não for inteira, interpola-se entre os valores adjacentes</p>
+                </div>
+            `);
+        }
+
+        function calculateDispersion() {
+            const dataInput = document.getElementById('dispersion-data').value;
+            
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os dados!');
+                return;
+            }
+
+            const data = parseData(dataInput);
+            if (data.length === 0) {
+                alert('Dados inválidos!');
+                return;
+            }
+
+            const n = data.length;
+            const mean = data.reduce((sum, val) => sum + val, 0) / n;
+            const sortedData = [...data].sort((a, b) => a - b);
+
+            // Medidas de dispersão
+            const variance = data.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / (n - 1);
+            const stdDev = Math.sqrt(variance);
+            const cv = (stdDev / mean) * 100;
+            const range = Math.max(...data) - Math.min(...data);
+            
+            // Quartis para IQR
+            const q1 = sortedData[Math.floor((n + 1) * 0.25) - 1] || sortedData[0];
+            const q3 = sortedData[Math.floor((n + 1) * 0.75) - 1] || sortedData[n-1];
+            const iqr = q3 - q1;
+
+            // Desvio médio absoluto
+            const mad = data.reduce((sum, val) => sum + Math.abs(val - mean), 0) / n;
+
+            displayResults(`
+                <h3>📏 Medidas de Dispersão</h3>
+                <div class="result-item">
+                    <strong>Média:</strong>
+                    ${mean.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Variância Amostral (s²):</strong>
+                    ${variance.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Desvio Padrão Amostral (s):</strong>
+                    ${stdDev.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Coeficiente de Variação (CV):</strong>
+                    ${cv.toFixed(2)}% - ${cv < 15 ? 'Baixa variabilidade' : cv < 30 ? 'Média variabilidade' : 'Alta variabilidade'}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude Total:</strong>
+                    ${range.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Amplitude Interquartílica (IQR):</strong>
+                    ${iqr.toFixed(4)}
+                </div>
+                <div class="result-item">
+                    <strong>Desvio Médio Absoluto:</strong>
+                    ${mad.toFixed(4)}
+                </div>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Cálculo da Média</h4>
+                    <p>x̄ = (∑xi) / n = ${data.reduce((sum, val) => sum + val, 0)} / ${n} = ${mean.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Cálculo da Variância Amostral</h4>
+                    <p>s² = ∑(xi - x̄)² / (n-1)</p>
+                    <p>Desvios ao quadrado: ${data.map(x => `(${x} - ${mean.toFixed(2)})² = ${Math.pow(x - mean, 2).toFixed(4)}`).join(', ')}</p>
+                    <p>s² = ${data.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0).toFixed(4)} / ${n-1} = ${variance.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>3. Cálculo do Desvio Padrão</h4>
+                    <p>s = √s² = √${variance.toFixed(4)} = ${stdDev.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>4. Interpretação do CV</h4>
+                    <p>CV = (s / x̄) × 100% = ${cv.toFixed(2)}%</p>
+                    <p>Interpretação: CV < 15% = baixa variabilidade, 15% ≤ CV < 30% = média variabilidade, CV ≥ 30% = alta variabilidade</p>
+                </div>
+            `);
+        }
+
+        function calculateCorrelation() {
+            const dataInput = document.getElementById('correlation-data').value;
+            
+            if (!dataInput.trim()) {
+                alert('Por favor, digite os pares de dados!');
+                return;
+            }
+
+            // Parse dos pares (x,y)
+            const pairs = dataInput.split(';').map(pair => {
+                const [x, y] = pair.split(',').map(s => parseFloat(s.trim()));
+                return { x, y };
+            }).filter(pair => !isNaN(pair.x) && !isNaN(pair.y));
+
+            if (pairs.length < 2) {
+                alert('É necessário pelo menos 2 pares de dados válidos!');
+                return;
+            }
+
+            const n = pairs.length;
+            const x = pairs.map(p => p.x);
+            const y = pairs.map(p => p.y);
+
+            const sumX = x.reduce((sum, val) => sum + val, 0);
+            const sumY = y.reduce((sum, val) => sum + val, 0);
+            const sumXY = pairs.reduce((sum, pair) => sum + pair.x * pair.y, 0);
+            const sumX2 = x.reduce((sum, val) => sum + val * val, 0);
+            const sumY2 = y.reduce((sum, val) => sum + val * val, 0);
+
+            const meanX = sumX / n;
+            const meanY = sumY / n;
+
+            // Coeficiente de correlação de Pearson
+            const numerator = sumXY - n * meanX * meanY;
+            const denominatorX = sumX2 - n * meanX * meanX;
+            const denominatorY = sumY2 - n * meanY * meanY;
+            const r = numerator / Math.sqrt(denominatorX * denominatorY);
+
+            // Coeficiente de determinação
+            const r2 = r * r;
+
+            // Regressão linear
+            const b1 = numerator / denominatorX; // coeficiente angular
+            const b0 = meanY - b1 * meanX; // coeficiente linear
+
+            // Interpretação da correlação
+            let interpretation = '';
+            const absR = Math.abs(r);
+            if (absR >= 0.9) interpretation = 'Correlação muito forte';
+            else if (absR >= 0.7) interpretation = 'Correlação forte';
+            else if (absR >= 0.5) interpretation = 'Correlação moderada';
+            else if (absR >= 0.3) interpretation = 'Correlação fraca';
+            else interpretation = 'Correlação muito fraca';
+
+            displayResults(`
+                <h3>🔗 Análise de Correlação</h3>
+                <div class="result-item">
+                    <strong>Número de pares:</strong>
+                    ${n}
+                </div>
+                <div class="result-item">
+                    <strong>Coeficiente de Correlação de Pearson (r):</strong>
+                    ${r.toFixed(6)}
+                </div>
+                <div class="result-item">
+                    <strong>Coeficiente de Determinação (r²):</strong>
+                    ${r2.toFixed(6)} (${(r2 * 100).toFixed(2)}% da variação é explicada)
+                </div>
+                <div class="result-item">
+                    <strong>Interpretação:</strong>
+                    ${interpretation} ${r > 0 ? '(positiva)' : r < 0 ? '(negativa)' : '(nula)'}
+                </div>
+                <div class="result-item">
+                    <strong>Equação da Reta de Regressão:</strong>
+                    y = ${b0.toFixed(4)} ${b1 >= 0 ? '+' : ''} ${b1.toFixed(4)}x
+                </div>
+                <div class="result-item">
+                    <strong>Médias:</strong>
+                    x̄ = ${meanX.toFixed(4)}, ȳ = ${meanY.toFixed(4)}
+                </div>
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Dados</h4>
+                    <p>Pares (x,y): ${pairs.map(p => `(${p.x}, ${p.y})`).join(', ')}</p>
+                    <p>n = ${n}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Somatórias</h4>
+                    <p>∑x = ${sumX.toFixed(4)}</p>
+                    <p>∑y = ${sumY.toFixed(4)}</p>
+                    <p>∑xy = ${sumXY.toFixed(4)}</p>
+                    <p>∑x² = ${sumX2.toFixed(4)}</p>
+                    <p>∑y² = ${sumY2.toFixed(4)}</p>
+                </div>
+                <div class="step">
+                    <h4>3. Cálculo da Correlação</h4>
+                    <p>r = [n∑xy - (∑x)(∑y)] / √[(n∑x² - (∑x)²)(n∑y² - (∑y)²)]</p>
+                    <p>Numerador = ${numerator.toFixed(6)}</p>
+                    <p>Denominador = √(${denominatorX.toFixed(4)} × ${denominatorY.toFixed(4)}) = ${Math.sqrt(denominatorX * denominatorY).toFixed(6)}</p>
+                    <p>r = ${r.toFixed(6)}</p>
+                </div>
+                <div class="step">
+                    <h4>4. Regressão Linear</h4>
+                    <p>Coeficiente angular: b₁ = ${b1.toFixed(4)}</p>
+                    <p>Coeficiente linear: b₀ = ȳ - b₁x̄ = ${b0.toFixed(4)}</p>
+                </div>
+            `);
+        }
+
+        function calculateProbability() {
+            const favorable = parseInt(document.getElementById('favorable-outcomes').value);
+            const total = parseInt(document.getElementById('total-outcomes').value);
+            
+            if (isNaN(favorable) || isNaN(total) || total <= 0 || favorable < 0) {
+                alert('Por favor, digite valores válidos!');
+                return;
+            }
+
+            if (favorable > total) {
+                alert('O número de casos favoráveis não pode ser maior que o total de casos possíveis!');
+                return;
+            }
+
+            const probability = favorable / total;
+            const percentage = probability * 100;
+            const odds = favorable / (total - favorable);
+
+            displayResults(`
+                <h3>🎲 Resultado da Probabilidade</h3>
+                <div class="result-item">
+                    <strong>Casos Favoráveis:</strong>
+                    ${favorable}
+                </div>
+                <div class="result-item">
+                    <strong>Casos Possíveis:</strong>
+                    ${total}
+                </div>
+                <div class="result-item">
+                    <strong>Probabilidade (fração):</strong>
+                    ${favorable}/${total}${favorable !== 0 && total !== 0 ? ` = ${(probability).toFixed(6)}` : ''}
+                </div>
+                <div class="result-item">
+                    <strong>Probabilidade (decimal):</strong>
+                    ${probability.toFixed(6)}
+                </div>
+                <div class="result-item">
+                    <strong>Probabilidade (percentual):</strong>
+                    ${percentage.toFixed(4)}%
+                </div>
+                <div class="result-item">
+                    <strong>Probabilidade complementar:</strong>
+                    ${(1 - probability).toFixed(6)} (${(100 - percentage).toFixed(4)}%)
+                </div>
+                ${favorable > 0 && favorable < total ? `
+                <div class="result-item">
+                    <strong>Odds (razão de chance):</strong>
+                    ${odds.toFixed(4)} para 1
+                </div>
+                ` : ''}
+            `);
+
+            displaySteps(`
+                <h3>🔍 Desenvolvimento dos Cálculos</h3>
+                <div class="step">
+                    <h4>1. Definição</h4>
+                    <p>Probabilidade = Casos Favoráveis / Casos Possíveis</p>
+                    <p>P(A) = ${favorable} / ${total}</p>
+                </div>
+                <div class="step">
+                    <h4>2. Cálculo</h4>
+                    <p>P(A) = ${probability.toFixed(6)}</p>
+                    <p>P(A) = ${percentage.toFixed(4)}%</p>
+                </div>
+                <div class="step">
+                    <h4>3. Probabilidade Complementar</h4>
+                    <p>P(A') = 1 - P(A) = 1 - ${probability.toFixed(6)} = ${(1 - probability).toFixed(6)}</p>
+                    <p>P(A') = ${(100 - percentage).toFixed(4)}%</p>
+                </div>
+                ${favorable > 0 && favorable < total ? `
+                <div class="step">
+                    <h4>4. Odds (Razão de Chance)</h4>
+                    <p>Odds = P(A) / P(A') = ${favorable} / ${total - favorable} = ${odds.toFixed(4)} para 1</p>
+                </div>
+                ` : ''}
+            `);
+        }
+    </script>
+</body>
+</html>
